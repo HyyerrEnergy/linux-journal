@@ -28,3 +28,10 @@ The hard link kept working because both names point to the same inode and data. 
 # Filesystem Layout
 
 My root filesystem / is located on /dev/sda2. It has 78 GB of total storage, 13 GB is currently used, and it is 18% full.
+
+# Bash Alias
+I chose this alias because it gives me a detailed and easy-to-read file listing without having to type the full ls -alh command.
+
+## Git Save Point
+
+I initialized a Git repository in the folder containing my journal. I added journal.md and created a commit with the message Week 2 lab. Running git log showed the saved snapshot of my work
