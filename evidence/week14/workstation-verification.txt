@@ -1,0 +1,8 @@
+week14-test
+git version 2.53.0
+Version: 2.0.15
+tmux 3.6
+lrwxrwxrwx 1 cryocore cryocore 37 Nov 30 11:55 /home/cryocore/.bash_aliases -> /home/cryocore/dotfiles/.bash_aliases
+alias ll='ls -alF'
+enabled
+active

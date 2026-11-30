@@ -1,0 +1,84 @@
+---
+- name: Configure Linux workstation
+  hosts: all
+  become: false
+
+  vars:
+    workstation_user: "{{ ansible_user_id }}"
+    workstation_home: "{{ ansible_env.HOME }}"
+
+  tasks:
+    # Install the original Week 7 tools and SSH server.
+    - name: Install workstation packages
+      become: true
+      ansible.builtin.apt:
+        name:
+          - git
+          - micro
+          - tmux
+          - openssh-server
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Inspect dotfiles directory
+      ansible.builtin.stat:
+        path: "{{ workstation_home }}/dotfiles"
+      register: dotfiles_dir
+
+    # Create a directory for managed dotfiles.
+    - name: Create dotfiles directory
+      ansible.builtin.file:
+        path: "{{ workstation_home }}/dotfiles"
+        state: directory
+        owner: "{{ workstation_user }}"
+        mode: '0755'
+
+    # Deploy the original Week 7 Bash aliases.
+    - name: Install Bash aliases dotfile
+      ansible.builtin.copy:
+        src: files/.bash_aliases
+        dest: "{{ workstation_home }}/dotfiles/.bash_aliases"
+        owner: "{{ workstation_user }}"
+        mode: '0644'
+        backup: true
+      when: not ansible_check_mode or dotfiles_dir.stat.exists
+
+    # Inspect the existing aliases file before replacing it.
+    - name: Check existing Bash aliases
+      ansible.builtin.stat:
+        path: "{{ workstation_home }}/.bash_aliases"
+        follow: false
+      register: existing_aliases
+
+    # Preserve an existing regular file before linking.
+    - name: Back up existing Bash aliases
+      ansible.builtin.copy:
+        src: "{{ workstation_home }}/.bash_aliases"
+        dest: "{{ workstation_home }}/.bash_aliases.backup"
+        remote_src: true
+        force: false
+        owner: "{{ workstation_user }}"
+        mode: '0644'
+      when:
+        - existing_aliases.stat.exists
+        - existing_aliases.stat.isreg | default(false)
+
+    # Link the managed dotfile into the user's home.
+    - name: Create Bash aliases symbolic link
+      ansible.builtin.file:
+        src: "{{ workstation_home }}/dotfiles/.bash_aliases"
+        dest: "{{ workstation_home }}/.bash_aliases"
+        state: link
+        owner: "{{ workstation_user }}"
+        force: true
+      when: not ansible_check_mode
+
+    # Enable SSH for remote administration.
+    - name: Enable and start SSH service
+      become: true
+      ansible.builtin.systemd:
+        name: ssh
+        enabled: true
+        state: started
+      when: not ansible_check_mode
