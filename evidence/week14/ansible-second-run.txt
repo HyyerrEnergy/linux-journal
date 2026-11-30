@@ -1,0 +1,33 @@
+
+PLAY [Configure Linux workstation] *********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [week14-test]
+
+TASK [Install workstation packages] ********************************************
+ok: [week14-test]
+
+TASK [Inspect dotfiles directory] **********************************************
+ok: [week14-test]
+
+TASK [Create dotfiles directory] ***********************************************
+ok: [week14-test]
+
+TASK [Install Bash aliases dotfile] ********************************************
+ok: [week14-test]
+
+TASK [Check existing Bash aliases] *********************************************
+ok: [week14-test]
+
+TASK [Back up existing Bash aliases] *******************************************
+skipping: [week14-test]
+
+TASK [Create Bash aliases symbolic link] ***************************************
+ok: [week14-test]
+
+TASK [Enable and start SSH service] ********************************************
+ok: [week14-test]
+
+PLAY RECAP *********************************************************************
+week14-test                : ok=8    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+

@@ -1,0 +1,12 @@
+
+# Local Ansible configuration
+ansible/inventory.ini
+*.retry
+
+# Credentials and private keys
+.env
+*.pem
+*.key
+id_rsa
+id_ed25519
+week14_ansible

@@ -1,0 +1,56 @@
+
+PLAY [Configure Linux workstation] *********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [week14-test]
+
+TASK [Install workstation packages] ********************************************
+Solving dependencies...
+The following packages were automatically installed and are no longer required:
+  linux-headers-7.0.0-14 linux-headers-7.0.0-14-generic
+  linux-image-unsigned-7.0.0-14-generic
+  linux-main-modules-zfs-7.0.0-14-generic linux-modules-7.0.0-14-generic
+  linux-tools-7.0.0-14 linux-tools-7.0.0-14-generic
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  git-man liberror-perl libevent-core-2.1-7t64 patch xclip
+Suggested packages:
+  git-doc git-email git-gui gitk gitweb git-cvs git-svn diffutils-doc
+The following NEW packages will be installed:
+  git git-man liberror-perl libevent-core-2.1-7t64 micro patch tmux xclip
+0 upgraded, 8 newly installed, 0 to remove and 179 not upgraded.
+changed: [week14-test]
+
+TASK [Inspect dotfiles directory] **********************************************
+ok: [week14-test]
+
+TASK [Create dotfiles directory] ***********************************************
+--- before
++++ after
+@@ -1,4 +1,4 @@
+ {
+     "path": "/home/cryocore/dotfiles",
+-    "state": "absent"
++    "state": "directory"
+ }
+
+changed: [week14-test]
+
+TASK [Install Bash aliases dotfile] ********************************************
+skipping: [week14-test]
+
+TASK [Check existing Bash aliases] *********************************************
+ok: [week14-test]
+
+TASK [Back up existing Bash aliases] *******************************************
+skipping: [week14-test]
+
+TASK [Create Bash aliases symbolic link] ***************************************
+skipping: [week14-test]
+
+TASK [Enable and start SSH service] ********************************************
+skipping: [week14-test]
+
+PLAY RECAP *********************************************************************
+week14-test                : ok=5    changed=2    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+
